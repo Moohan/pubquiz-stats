@@ -1,0 +1,31 @@
+name: R syntax
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/r-syntax.yml'
+      - 'code/**'
+      - 'quizstats.Rmd'
+      - 'tests/check-syntax.R'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/r-syntax.yml'
+      - 'code/**'
+      - 'quizstats.Rmd'
+      - 'tests/check-syntax.R'
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - name: Parse local R files and report chunks without running them
+        run: Rscript --vanilla tests/check-syntax.R
